@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# do not upload task file on GitHub
+Dataset/
+measure_function.py
+START_HERE.txt
+Launch_Project_Baseline_App.bat
+BM058IU_Project_Baseline_App.py
+BM058IU_Project_Dataset_and_Baseline.ipynb
+*.docx

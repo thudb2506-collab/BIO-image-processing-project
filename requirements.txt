@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+scipy
+scikit-image
+pillow
+tifffile
+streamlit
+notebook
+scikit-learn
+joblib
