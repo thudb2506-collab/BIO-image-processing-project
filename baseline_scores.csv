@@ -1,0 +1,5 @@
+Split,Condition,Image Count,Total Ref Count,Total Pred Count,Summed Abs Count Error,Mean Object F1,Mean Dice
+train,A,60,5193,4532,661,0.8397,0.9224
+train,B,60,5193,4197,996,0.7508,0.8454
+validation,A,20,1787,1559,228,0.8493,0.9305
+validation,B,20,1787,1441,346,0.7733,0.8507
