@@ -1,0 +1,7 @@
+Method,Split,Condition,Images,Total_reference_count,Total_predicted_count,Summed_abs_count_error,Mean_object_F1,Mean_foreground_Dice
+1_Baseline,validation,A,20,1787,1560,227,0.8490757357319667,0.9305456267810268
+1_Baseline,validation,B,20,1787,1441,346,0.7733174485218269,0.8507302694559498
+2_Preprocess_NoWatershed,validation,A,20,1787,1575,212,0.8426881304135494,0.8999895323533981
+2_Preprocess_NoWatershed,validation,B,20,1787,1542,245,0.7989061337170978,0.859170952502992
+3_Preprocess_Full,validation,A,20,1787,1687,100,0.8927694425341957,0.8999895323533981
+3_Preprocess_Full,validation,B,20,1787,1644,143,0.84418677718645,0.859170952502992
