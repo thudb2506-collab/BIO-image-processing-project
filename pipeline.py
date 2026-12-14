@@ -11,7 +11,7 @@ from skimage.segmentation import relabel_sequential, watershed
 from preprocess import DEFAULT_PREPROCESS_CONFIG, segment_candidates
 
 # Frozen configuration shared across clean (A) and altered (B) conditions.
-# Matches Tuyet Linh's best validation setup: Selective WS (h=1.0, CLF=On).
+
 FIXED_CONFIG = {
     **DEFAULT_PREPROCESS_CONFIG,
     "bg_sigma": 35.0,
