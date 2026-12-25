@@ -30,41 +30,152 @@ USE_FINAL_PIPELINE = True
 # 2. PINK THEME & UNIFIED HELLO KITTY ACTION CARD
 # ==============================================================================
 def inject_pink_theme() -> None:
-    """Apply a cohesive soft-pink theme without a white top header bar."""
+    """Apply a hard-locked soft-pink light theme consistent across all browsers."""
     st.markdown(
         """
         <style>
-        .stApp {
-            background: linear-gradient(180deg, #fff6f9 0%, #ffe6f0 100%);
-            color: #3a1524;
+        :root, html, body, .stApp {
+            color-scheme: light !important;
+            --primary-color: #ff6aa6;
+            --background-color: #fff6f9;
+            --secondary-background-color: #fff0f6;
+            --text-color: #3a1524;
+        }
+        html, body, .stApp,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"] {
+            background: linear-gradient(180deg, #fff6f9 0%, #ffe6f0 100%) !important;
+            color: #3a1524 !important;
         }
         header, [data-testid="stHeader"], .stAppHeader {
             background: transparent !important;
+            color: #3a1524 !important;
         }
-        [data-testid="stSidebar"] {
-            background-color: #ffd9e8;
-            border-right: 1px solid #f5a9c7;
+        [data-testid="stHeader"] button,
+        [data-testid="stHeader"] svg,
+        [data-testid="stToolbar"] {
+            color: #3a1524 !important;
         }
+        [data-testid="stSidebar"],
+        [data-testid="stSidebar"] > div:first-child {
+            background-color: #ffd9e8 !important;
+            color: #3a1524 !important;
+            border-right: 1px solid #f5a9c7 !important;
+        }
+        /* Lock text color across browsers regardless of browser dark/light mode */
+        .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+        .stApp p, .stApp label, .stApp li,
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stCaptionContainer"],
+        [data-testid="stWidgetLabel"],
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] span {
+            color: #3a1524 !important;
+        }
+        .stApp code {
+            background-color: #ffe4ef !important;
+            color: #7a1c47 !important;
+        }
+        /* Buttons */
         .stButton > button, .stDownloadButton > button {
-            background-color: #ff6aa6;
-            color: #ffffff;
-            border: 1px solid #df4685;
+            background-color: #ff6aa6 !important;
+            color: #ffffff !important;
+            border: 1px solid #df4685 !important;
             border-radius: 12px;
             font-weight: 600;
         }
-        .stButton > button:hover, .stDownloadButton > button:hover {
-            background-color: #f04b8e;
-            color: #ffffff;
-            border-color: #c4306e;
+        .stButton > button *, .stDownloadButton > button * {
+            color: #ffffff !important;
         }
+        .stButton > button:hover, .stDownloadButton > button:hover {
+            background-color: #f04b8e !important;
+            color: #ffffff !important;
+            border-color: #c4306e !important;
+        }
+        .stButton > button:disabled, .stDownloadButton > button:disabled {
+            background-color: #f3b8d0 !important;
+            color: #ffffff !important;
+            border-color: #e69bb9 !important;
+            opacity: 0.78 !important;
+        }
+        /* Metrics */
         [data-testid="stMetric"] {
-            background-color: #fff0f6;
-            border: 1px solid #f3b8d0;
+            background-color: #fff0f6 !important;
+            border: 1px solid #f3b8d0 !important;
             padding: 12px;
             border-radius: 12px;
         }
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricLabel"] *,
+        [data-testid="stMetricValue"],
+        [data-testid="stMetricValue"] *,
+        [data-testid="stMetricDelta"] {
+            color: #3a1524 !important;
+        }
+        /* Tabs */
+        [data-testid="stTabs"] button[role="tab"] {
+            color: #6b2d46 !important;
+            background-color: transparent !important;
+        }
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+            color: #c4306e !important;
+            font-weight: 700;
+        }
+        [data-testid="stTabs"] button[role="tab"] * {
+            color: inherit !important;
+        }
+        /* File uploader */
+        [data-testid="stFileUploaderDropzone"] {
+            background-color: #fff0f6 !important;
+            border: 1px dashed #f08cb6 !important;
+            color: #3a1524 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] *,
+        [data-testid="stFileUploaderFileName"],
+        [data-testid="stFileUploader"] small {
+            color: #3a1524 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] button {
+            background-color: #ff6aa6 !important;
+            color: #ffffff !important;
+            border: 1px solid #df4685 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] button * {
+            color: #ffffff !important;
+        }
+        /* Inputs & Sliders */
+        [data-testid="stTextInput"] input,
+        [data-testid="stNumberInput"] input,
+        [data-baseweb="input"],
+        [data-baseweb="base-input"] {
+            background-color: #ffffff !important;
+            color: #3a1524 !important;
+            -webkit-text-fill-color: #3a1524 !important;
+        }
+        [data-testid="stNumberInput"] button {
+            background-color: #ffe6f0 !important;
+            color: #3a1524 !important;
+        }
+        [data-testid="stSlider"] [data-testid="stThumbValue"],
+        [data-testid="stSliderTickBarMin"],
+        [data-testid="stSliderTickBarMax"] {
+            color: #3a1524 !important;
+        }
+        /* Alerts & JSON viewer */
+        [data-testid="stAlert"] p,
+        [data-testid="stAlert"] div {
+            color: #3a1524 !important;
+        }
+        [data-testid="stJson"] {
+            background-color: #fff0f6 !important;
+            border: 1px solid #f3b8d0 !important;
+            border-radius: 10px;
+            padding: 8px;
+        }
+        /* Hello Kitty unified action card */
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.hk-unified-marker) {
-            background: #fff0f6;
+            background: #fff0f6 !important;
             border: 2px solid #ff7eb3 !important;
             border-radius: 18px !important;
             padding: 14px 18px !important;
