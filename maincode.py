@@ -15,7 +15,7 @@ from measure_function import measure as evaluate_masks
 from pipeline import FIXED_CONFIG, predict as pipeline_predict
 
 # ==============================================================================
-# 1. DEFAULT PARAMETERS (SYNCED 100% WITH newpipeline.py IN PHASE 2)
+# 1. DEFAULT PARAMETERS (SYNCED 100% WITH pipeline.py IN PHASE 2)
 # ==============================================================================
 DEFAULT_PARAMS: dict[str, float | int] = {
     "sigma": float(FIXED_CONFIG["sigma"]),
@@ -345,7 +345,7 @@ def mask_to_download_bytes(label_mask: np.ndarray, fmt: str = "PNG") -> bytes:
 
 
 # ==============================================================================
-# 4. SEGMENTATION PIPELINE (PHASE 2: newpipeline.py + Selective Watershed RF)
+# 4. SEGMENTATION PIPELINE (PHASE 2: pipeline.py + Selective Watershed RF)
 # ==============================================================================
 def resolve_classifier_status() -> tuple[bool, Path]:
     """Verify whether nuclei_clf.joblib exists in expected pipeline locations."""
@@ -609,7 +609,7 @@ def main() -> None:
     st.caption(
         "Current mode: "
         + (
-            "**Final Pipeline (`newpipeline.py` – Bg Correction + Otsu + Selective RF Watershed)**"
+            "**Final Pipeline (`pipeline.py` – Bg Correction + Otsu + Selective RF Watershed)**"
             if USE_FINAL_PIPELINE
             else "**Temporary Baseline (Phase 1)**"
         )
