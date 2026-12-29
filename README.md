@@ -135,9 +135,9 @@ python "train nuclei_clf.joblib.py"
 
 ## 6. Contributors
 
-* **Đặng Bảo Thư** ([@thudb2506-collab](https://github.com/thudb2506-collab))
-* **Tuyết Linh** ([@lhtlinhBME](https://github.com/lhtlinhBME))
-* **Lâm** ([@mlam2006](https://github.com/mlam2006))
+* **Đặng Bảo Thư_BEBEIU24081** ([@thudb2506-collab](https://github.com/thudb2506-collab))
+* **Lê Hoàng Tuyết Linh_BEBEIU24043** ([@lhtlinhBME](https://github.com/lhtlinhBME))
+* **Vũ Mai Lâm_BEBEIU24041** ([@mlam2006](https://github.com/mlam2006))
 
 ---
 
